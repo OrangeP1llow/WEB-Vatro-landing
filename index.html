@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>VATRO — бригади для вашого об’єкта</title>
-<meta name="claude:search" content="Сайт-візитка будівельної компанії VATRO: монтаж, демонтаж, виробництво, вантажні роботи, бригади під ключ.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="VATRO — бригади для вашого об’єкта: електромонтаж, демонтаж, вантажні роботи. Робота для майстрів у Telegram.">
 <meta name="theme-color" content="#0f1215" media="(prefers-color-scheme: dark)">
@@ -13,6 +12,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/jpeg" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--accent-t:#f5a524;--bg:#0f1215;--panel:#181c21;--line:#2a3038;--text:#f3f1ec;--muted:#98a0aa;--accent:#f5a524;--paper:#f3f1ec;--ink:#0f1215;--ok:#3dbf7a;
@@ -105,10 +106,6 @@ ol{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px}
 ol li{display:flex;gap:14px;align-items:flex-start;color:var(--muted);font-size:14px}
 ol li::before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border:1px solid var(--accent);color:var(--accent-t);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px}
 ol{counter-reset:s}ol li b{display:block;color:var(--text);font-size:15px}
-.jobs .card{background:#fff;border-color:#e2dfd7;color:var(--ink)}
-.jobs .card p{color:#555d66}
-.meta{display:flex;justify-content:space-between;font-size:12px;color:#555d66;margin-bottom:10px}
-.bar{height:4px;background:#e5e2da;border-radius:2px;margin:14px 0}.bar i{display:block;height:100%;background:var(--accent);border-radius:2px}
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 form{display:grid;gap:12px}
 input,textarea{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:8px;font:inherit}
@@ -215,10 +212,25 @@ function nat(v){var d=v.replace(/\D/g,'');if(d.indexOf('380')===0)d=d.slice(3);e
 function fmt(d){var o='+380';if(d.length)o+=' '+d.slice(0,2);if(d.length>2)o+=' '+d.slice(2,5);if(d.length>5)o+=' '+d.slice(5,7);if(d.length>7)o+=' '+d.slice(7);return o}
 function check(d){if(d.length<9)return 'Введіть номер повністю: +380 XX XXX XX XX';var c=d.slice(0,2);if(CODES.indexOf(c)<0&&!/^[3-6]\d$/.test(c))return 'Перевірте код оператора або міста';if(/^(\d)\1+$/.test(d))return 'Перевірте номер: схоже, він неправильний';return ''}
 function show(m){er.textContent=m;ph.classList.toggle('bad',!!m);ph.setAttribute('aria-invalid',m?'true':'false')}
-ph.addEventListener('focus',function(){if(!ph.value){ph.value='+380 ';setTimeout(function(){ph.setSelectionRange(ph.value.length,ph.value.length)},0)}});
+var prev='';
+function dg(v){return v.replace(/\D/g,'')}
+function strip(d){if(d.indexOf('380')===0)return d.slice(3);if(d.charAt(0)==='0')return d.slice(1);if(d.indexOf('80')===0)return d.slice(2);return d}
+ph.addEventListener('focus',function(){if(!ph.value){ph.value='+380 ';setTimeout(function(){ph.setSelectionRange(5,5)},0)}prev=ph.value});
 ph.addEventListener('input',function(e){
-if(e.inputType&&e.inputType.indexOf('delete')===0&&ph.value.replace(/\D/g,'').length<=3){ph.value='';show('');return}
-var d=nat(ph.value);ph.value=d.length?fmt(d):(ph.value?'+380 ':'');
+var v=ph.value,it=e.inputType||'',del=it.indexOf('delete')===0;
+if(del&&prev&&dg(v).length>0&&!/^\+?380/.test(v.replace(/[\s()-]/g,''))){ph.value=prev;ph.setSelectionRange(5,5);return}
+var pos=ph.selectionStart,all=dg(v),before=dg(v.slice(0,pos)),full=strip(all),pre=all.length-full.length;
+var idx=Math.max(0,Math.min(full.length,before.length-pre));
+if(del&&all.length===dg(prev).length){
+if(it==='deleteContentBackward'&&idx>0){full=full.slice(0,idx-1)+full.slice(idx);idx--}
+else if(it==='deleteContentForward'&&idx<full.length){full=full.slice(0,idx)+full.slice(idx+1)}}
+var d=full.slice(0,9);if(idx>d.length)idx=d.length;
+if(del&&!d.length){ph.value='';prev='';show('');return}
+var out=d.length?fmt(d):(v?'+380 ':'');
+ph.value=out;
+var p=out.length;
+if(d.length&&idx<d.length){if(idx===0)p=5;else{var c=0;for(var k=0;k<out.length;k++){if(/\d/.test(out.charAt(k)))c++;if(c===3+idx){p=k+1;break}}}}
+ph.setSelectionRange(p,p);prev=out;
 if(er.textContent)show(d.length===9?check(d):'')});
 ph.addEventListener('blur',function(){var d=nat(ph.value);if(!d.length){ph.value='';return}show(check(d))});
 f.addEventListener('submit',function(e){e.preventDefault();
