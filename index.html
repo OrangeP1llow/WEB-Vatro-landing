@@ -5,12 +5,13 @@
 <title>VATRO — бригади для вашого об’єкта</title>
 <meta name="claude:search" content="Сайт-візитка будівельної компанії VATRO: монтаж, демонтаж, виробництво, вантажні роботи, бригади під ключ.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="VATRO — бригади для вашого об’єкта: електромонтаж, демонтаж, вантажні роботи, монтаж металоконструкцій. Робота для майстрів у Telegram.">
+<meta name="description" content="VATRO — бригади для вашого об’єкта: електромонтаж, демонтаж, вантажні роботи. Робота для майстрів у Telegram.">
 <meta name="theme-color" content="#0f1215" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="VATRO — бригади для вашого об’єкта">
 <meta property="og:description" content="Монтаж, демонтаж, виробництво та вантажні роботи. Збираємо бригаду під ваше завдання.">
 <meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f5a524' d='M8 1h16l8 15-8 15H8L0 16z'/%3E%3Cpath fill='%230f1215' d='M18 5 10 17h5.5L14 27l8-12.5h-5.5z'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--accent-t:#f5a524;--bg:#0f1215;--panel:#181c21;--line:#2a3038;--text:#f3f1ec;--muted:#98a0aa;--accent:#f5a524;--paper:#f3f1ec;--ink:#0f1215;--ok:#3dbf7a;
@@ -50,6 +51,36 @@ nav a:hover{color:var(--text)}
 .path{padding:32px;display:flex;flex-direction:column;align-items:flex-start}
 .work{padding:0;overflow:hidden;display:flex;flex-direction:column}
 .work .ph{height:170px;display:grid;place-items:center;color:var(--muted);font-size:13px;background:repeating-linear-gradient(135deg,#1c2127 0 12px,#20262d 12px 24px);border-bottom:1px solid var(--line)}
+.work img{width:100%;height:170px;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+.cl{color:var(--text);border-bottom:1px solid var(--line)}.cl:hover{color:var(--accent-t)}
+.gal{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.slides::-webkit-scrollbar{display:none}
+.slides>*{flex:0 0 100%;min-width:0;scroll-snap-align:start}
+.slides:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.gb{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(15,18,21,.65);color:#fff;font:400 22px/1 Manrope;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.gb:hover{background:var(--accent);color:var(--ink)}
+.gb.prev{left:8px}.gb.next{right:8px}
+@media(hover:none){.gb{display:none}}
+.dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px}
+.dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.25);cursor:pointer}
+.dots button.on{background:var(--accent)}
+.gal.one .gb,.gal.one .dots{display:none}
+.slides img{cursor:zoom-in}
+html.lb-open{overflow:hidden}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,10,12,.95);display:flex;align-items:center;justify-content:center;padding:64px 12px 64px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(1200px,100%);display:flex;flex-direction:column;align-items:center;gap:12px}
+.lb img{max-width:100%;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);object-fit:contain;border-radius:6px;display:block}
+.lb figcaption{color:#cfd3d8;font-size:14px;text-align:center;max-width:60ch}
+.lb button{position:absolute;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font:400 26px/1 Manrope;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.lb button:hover{background:var(--accent);color:var(--ink)}
+.lb button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lb-x{top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;font-size:30px!important}
+.lb-prev{left:12px;top:50%;margin-top:-22px}
+.lb-next{right:12px;top:50%;margin-top:-22px}
+.lb-count{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);left:0;right:0;text-align:center;color:#98a0aa;font-size:13px}
+@media(max-width:760px){.lb{padding:60px 0 56px}.lb img{border-radius:0}.lb-prev,.lb-next{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);margin:0}.lb-prev{left:16px}.lb-next{right:16px}}
 .work .body{padding:22px}
 .work .info{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13px;color:var(--text)}
 .work .info span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:8px}
@@ -96,7 +127,7 @@ footer .copy{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
 </head>
 <body>
 <header><div class="wrap">
-<a class="logo" href="#top"><i>⚡</i>VATRO</a>
+<a class="logo" href="#top"><i><svg viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><path fill="#0f1215" d="M18 5 10 17h5.5L14 27l8-12.5h-5.5z"/></svg></i>VATRO</a>
 <nav><a href="#services">Послуги</a><a href="#how">Як це працює</a><a href="#works">Наші роботи</a><a href="https://t.me/VATROBUD" target="_blank" rel="noopener">Вакансії</a><a href="#contact">Контакти</a></nav>
 <a class="btn ghost" href="#contact">Зв’язатися</a>
 </div></header>
@@ -109,7 +140,7 @@ footer .copy{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
 </div></div>
 
 <div class="paths"><div class="wrap"><div class="grid">
-<div class="card path biz"><div class="who">Я замовник</div><h2>Потрібні працівники на об’єкт</h2><p>Збираємо бригаду під ваше завдання. Ми надаємо:</p><ul><li>електромонтажні роботи</li><li>демонтаж</li><li>вантажні роботи</li><li>виготовлення виробів і монтаж металоконструкцій</li><li>людей під ваше керівництво</li></ul><a class="btn" href="#contact">Залишити заявку</a></div>
+<div class="card path biz"><div class="who">Я замовник</div><h2>Потрібні працівники на об’єкт</h2><p>Збираємо бригаду під ваше завдання. Ми надаємо:</p><ul><li>електромонтажні роботи</li><li>демонтаж</li><li>вантажні роботи</li><li>людей під ваше керівництво</li></ul><a class="btn" href="#contact">Залишити заявку</a></div>
 <div class="card path"><div class="who">Я виконавець</div><h2>Шукаю роботу на об’єктах</h2><p>Актуальні вакансії, ставки, дати й умови ми публікуємо в нашому Telegram-каналі. Підписуйтесь і відгукуйтесь одразу там.</p><a class="btn" href="https://t.me/VATROBUD" target="_blank" rel="noopener">Перейти в Telegram</a></div>
 </div></div></div>
 
@@ -128,7 +159,6 @@ footer .copy{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
 <div class="card"><div class="tag"></div><h3>Демонтажні роботи</h3><p>Конструкції, обладнання, інженерні мережі — з вивезенням.</p></div>
 <div class="card"><div class="tag"></div><h3>Вантажні роботи</h3><p>Завантаження, розвантаження, переміщення матеріалів на об’єкті.</p></div>
 <div class="card"><div class="tag"></div><h3>Виготовлення виробів на об’єкті</h3><p>Складання, підгонка та зварювання під потреби проєкту.</p></div>
-<div class="card"><div class="tag"></div><h3>Монтаж металоконструкцій</h3><p>Каркаси, стелажі, майданчики, навіси.</p></div>
 <div class="card"><div class="tag"></div><h3>Люди під ваше керівництво</h3><p>Даємо працівників на зміну — ви прораб, наша відповідальність за людей.</p></div>
 </div></div></section>
 
@@ -154,27 +184,26 @@ footer .copy{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
 <h2>Виконані роботи</h2>
 <p class="lead">Приклади об’єктів, де працювали наші бригади.</p>
 <div class="grid">
-<div class="card work"><div class="ph">Фото: складський комплекс</div><div class="body"><h3>Електромонтаж складського комплексу</h3><p>[Коротко: що саме зробили — кабельні траси, щити, освітлення]</p><div class="info"><span>[Місто]</span><span>[Термін]</span><span>[Бригада: N людей]</span></div></div></div>
-<div class="card work"><div class="ph">Фото: демонтаж цеху</div><div class="body"><h3>Демонтаж виробничого цеху</h3><p>[Коротко: демонтаж обладнання та конструкцій, вивезення]</p><div class="info"><span>[Місто]</span><span>[Термін]</span><span>[Бригада: N людей]</span></div></div></div>
-<div class="card work"><div class="ph">Фото: металокаркас</div><div class="body"><h3>Монтаж металокаркасу</h3><p>[Коротко: зварювання і монтаж каркасу, майданчиків]</p><div class="info"><span>[Місто]</span><span>[Термін]</span><span>[Бригада: N людей]</span></div></div></div>
+<div class="card work"><div class="gal" data-auto="4500"><div class="slides"><img src="images/shop-1.jpg" alt="Змонтоване освітлення в магазині, фото 1" loading="lazy" width="800" height="450"><img src="images/shop-2.jpg" alt="Змонтоване освітлення в магазині, фото 2" loading="lazy" width="800" height="450"><img src="images/shop-3.jpg" alt="Змонтоване освітлення в магазині, фото 3" loading="lazy" width="800" height="450"></div><button class="gb prev" type="button" aria-label="Попереднє фото">‹</button><button class="gb next" type="button" aria-label="Наступне фото">›</button><div class="dots"></div></div><div class="body"><h3>Електромонтаж освітлення в магазині</h3><p>Прокладання та підключення електропроводки, встановлення й підключення світильників. Забезпечили якісне та надійне освітлення приміщення.</p><div class="info"><span>Львів</span></div></div></div>
+<div class="card work"><div class="gal" data-auto="4500"><div class="slides"><img src="images/dismantling-1.jpg" alt="Демонтаж підлоги та штукатурки в приміщенні, фото 1" loading="lazy" width="800" height="450"><img src="images/dismantling-2.jpg" alt="Демонтаж підлоги та штукатурки в приміщенні, фото 2" loading="lazy" width="800" height="450"><img src="images/dismantling-3.jpg" alt="Демонтаж підлоги та штукатурки в приміщенні, фото 3" loading="lazy" width="800" height="450"><img src="images/dismantling-4.jpg" alt="Демонтаж підлоги та штукатурки в приміщенні, фото 4" loading="lazy" width="800" height="450"></div><button class="gb prev" type="button" aria-label="Попереднє фото">‹</button><button class="gb next" type="button" aria-label="Наступне фото">›</button><div class="dots"></div></div><div class="body"><h3>Демонтаж покриттів і штукатурки</h3><p>Демонтаж будь-яких поверхонь: паркету, плитки, стяжки, штукатурки та підсипки. Забезпечуємо повний цикл робіт — від демонтажу до вивезення будівельного сміття.</p><div class="info"><span>Львів</span></div></div></div>
 </div></div></section>
 
 <section id="contact"><div class="wrap contact">
 <div><h2>Розкажіть про об’єкт</h2><p class="lead">Залиште контакти та коротко опишіть завдання — менеджер зв’яжеться, уточнить деталі й назве орієнтовну вартість.</p>
-<p style="color:var(--muted)">Телефон: [+380 __ ___ __ __]<br>Email: [info@vatro.ua]<br>Львів, [адреса офісу]</p></div>
+<p style="color:var(--muted)">Телефон: <a class="cl" href="tel:+380752146320">+380 75 214 63 20</a><br>Email: <a class="cl" href="mailto:vatrogroup@gmail.com">vatrogroup@gmail.com</a><br>Львів</p></div>
 <form id="f"><input name="n" placeholder="Ім’я" required aria-label="Ім’я"><input name="p" type="tel" placeholder="Телефон" required aria-label="Телефон"><textarea placeholder="Що потрібно зробити, де і коли?" aria-label="Опис завдання"></textarea><button class="btn" type="submit">Надіслати заявку</button><div class="ok" id="ok" role="status"></div></form>
 </div></section>
 </main>
 
 <footer><div class="wrap">
 <div class="cols">
-<div><h4>Засновники</h4><ul><li>Александрович Тарас</li><li>Кравець Олександр</li><li>Підліпський Віталій</li></ul></div>
+<div><h4>Засновники</h4><ul><li>Александрович Тарас</li><li>Підліпський Віталій</li><li>Кравець Олександр</li></ul></div>
 <div><h4>Ми в Telegram</h4><a class="tg" href="https://t.me/VATROBUD" target="_blank" rel="noopener">t.me/VATROBUD</a></div>
 </div>
 <div class="copy">© 2026 VATRO. Бригади · Об’єкти · Робота</div>
 </div></footer>
 <script>
-document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').textContent='Заявку отримано. Ми зателефонуємо найближчим часом.';this.reset();});
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var f=this,body='Ім’я: '+f.n.value+'\nТелефон: '+f.p.value+'\n\n'+f.querySelector('textarea').value;location.href='mailto:vatrogroup@gmail.com?subject='+encodeURIComponent('Заявка з сайту VATRO')+'&body='+encodeURIComponent(body);document.getElementById('ok').textContent='Відкриваємо пошту. Якщо не відкрилась, напишіть нам у Telegram або зателефонуйте.';});
 </script>
 <script>
 (function(){
@@ -182,6 +211,66 @@ if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:redu
 var els=document.querySelectorAll('section .wrap>h2,section .wrap>.lead,.grid>.card,.steps>.card,.facts .wrap>div,.contact>div,footer .cols>div');
 var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 els.forEach(function(el){var k=Array.prototype.indexOf.call(el.parentNode.children,el);el.style.setProperty('--d',(k%3*0.1)+'s');el.classList.add('reveal');io.observe(el)});
+})();
+</script>
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.gal').forEach(function(g,gi){
+var sl=g.querySelector('.slides'),n=sl.children.length,dots=g.querySelector('.dots'),timer,auto=+g.dataset.auto||0;
+if(n<2){g.classList.add('one');return}
+sl.tabIndex=0;sl.setAttribute('aria-label','Фотографії об’єкта');
+var ds=[];for(var i=0;i<n;i++){(function(i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Фото '+(i+1));b.onclick=function(){go(i);stop()};dots.appendChild(b);ds.push(b)})(i)}
+function idx(){return Math.round(sl.scrollLeft/sl.clientWidth)}
+function mark(){var k=Math.max(0,Math.min(n-1,idx()));ds.forEach(function(d,j){d.classList.toggle('on',j===k)})}
+function go(i){sl.scrollTo({left:i*sl.clientWidth,behavior:rm?'auto':'smooth'})}
+function play(){stop();if(auto&&!rm)timer=setInterval(function(){if(!window.__lbOpen)go((idx()+1)%n)},auto+gi*700)}
+function stop(){clearInterval(timer)}
+g.querySelector('.prev').onclick=function(){go((idx()-1+n)%n);stop()};
+g.querySelector('.next').onclick=function(){go((idx()+1)%n);stop()};
+sl.addEventListener('scroll',mark,{passive:true});
+sl.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go((idx()-1+n)%n);stop()}if(e.key==='ArrowRight'){go((idx()+1)%n);stop()}});
+g.addEventListener('mouseenter',stop);g.addEventListener('touchstart',stop,{passive:true});
+g.addEventListener('mouseleave',play);
+if('IntersectionObserver' in window){new IntersectionObserver(function(en){en[0].isIntersecting?play():stop()},{threshold:.5}).observe(g)}else{play()}
+mark();
+});
+})();
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Перегляд фото" hidden>
+<button class="lb-x" type="button" aria-label="Закрити">×</button>
+<button class="lb-prev" type="button" aria-label="Попереднє фото">‹</button>
+<figure><img alt=""><figcaption></figcaption></figure>
+<button class="lb-next" type="button" aria-label="Наступне фото">›</button>
+<div class="lb-count" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+var lb=document.getElementById('lb');if(!lb)return;
+var img=lb.querySelector('img'),cap=lb.querySelector('figcaption'),cnt=lb.querySelector('.lb-count'),btns=lb.querySelectorAll('button'),root=document.documentElement;
+var list=[],i=0,group=null,last=null,x0=null;
+function show(){var a=list[i];img.src=a.currentSrc||a.src;img.alt=a.alt;cap.textContent=a.alt;cnt.textContent=(i+1)+' / '+list.length;
+var nx=list[(i+1)%list.length];if(nx){new Image().src=nx.src}}
+function open(g,k){group=g;list=Array.prototype.slice.call(g.querySelectorAll('img'));if(!list.length)return;i=k;last=document.activeElement;
+window.__lbOpen=true;lb.hidden=false;root.classList.add('lb-open');show();lb.querySelector('.lb-x').focus()}
+function close(){lb.hidden=true;root.classList.remove('lb-open');window.__lbOpen=false;
+if(group&&group.clientWidth){group.scrollTo({left:i*group.clientWidth,behavior:'auto'})}
+img.removeAttribute('src');if(last&&last.focus)last.focus()}
+function go(d){i=(i+d+list.length)%list.length;show()}
+document.querySelectorAll('.gal .slides').forEach(function(sl){
+Array.prototype.forEach.call(sl.querySelectorAll('img'),function(im,k){im.addEventListener('click',function(){open(sl,k)})});
+sl.addEventListener('keydown',function(e){if(e.key==='Enter'){open(sl,Math.max(0,Math.round(sl.scrollLeft/sl.clientWidth)))}})});
+lb.querySelector('.lb-x').onclick=close;
+lb.querySelector('.lb-prev').onclick=function(){go(-1)};
+lb.querySelector('.lb-next').onclick=function(){go(1)};
+lb.addEventListener('click',function(e){if(e.target===lb)close()});
+document.addEventListener('keydown',function(e){if(lb.hidden)return;
+if(e.key==='Escape')close();
+else if(e.key==='ArrowLeft')go(-1);
+else if(e.key==='ArrowRight')go(1);
+else if(e.key==='Tab'){var f=btns[0],l=btns[btns.length-1];if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus()}}});
+lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)go(dx>0?-1:1)},{passive:true});
 })();
 </script>
 </body>
