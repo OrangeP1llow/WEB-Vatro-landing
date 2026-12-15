@@ -116,7 +116,7 @@ textarea{min-height:100px;resize:vertical}
 input.bad{border-color:#e5534b}
 .ok{color:var(--ok);font-weight:700;min-height:24px}.ok.fail{color:#e5534b}
 footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px}
-footer .cols{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+footer .cols{display:flex;justify-content:center;align-items:flex-start;gap:24px 72px;flex-wrap:wrap}
 footer h4{margin:0 0 10px;color:var(--text);font:700 14px Manrope}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .socs{display:flex;gap:10px;flex-wrap:wrap}
@@ -124,7 +124,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .soc svg,.soc img{width:20px;height:20px;display:block;flex:none}
 @media(hover:hover){.soc{transition:transform .2s ease,border-color .2s ease,color .2s ease}.soc:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent-t)}}
 footer .copy{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
-@media(max-width:760px){html{scroll-padding-top:110px}header .wrap{flex-wrap:wrap;height:auto;gap:8px 16px;padding-block:10px}header .btn{margin-left:auto;padding:9px 16px;font-size:14px}nav{order:3;width:100%;margin:0;overflow-x:auto;gap:20px;white-space:nowrap;padding-bottom:2px}.contact{grid-template-columns:1fr;gap:24px}.hero{padding:48px 0 40px}.hero p{font-size:16px}.hero .btn{flex:1 1 100%;text-align:center}.paths{padding-bottom:48px}.path{padding:24px}section{padding:56px 0}footer .cols{flex-direction:column;gap:24px}}
+@media(max-width:760px){html{scroll-padding-top:110px}header .wrap{flex-wrap:wrap;height:auto;gap:8px 16px;padding-block:10px}header .btn{margin-left:auto;padding:9px 16px;font-size:14px}nav{order:3;width:100%;margin:0;overflow-x:auto;gap:20px;white-space:nowrap;padding-bottom:2px}.contact{grid-template-columns:1fr;gap:24px}.hero{padding:48px 0 40px}.hero p{font-size:16px}.hero .btn{flex:1 1 100%;text-align:center}.paths{padding-bottom:48px}.path{padding:24px}section{padding:56px 0}footer .cols{flex-direction:column;align-items:flex-start;gap:24px}footer .copy{margin-top:0}}
 @media(max-width:380px){.logo{font-size:16px}.wrap{padding:0 16px}}
 .reveal{opacity:0}.reveal.in{opacity:1;animation:rise .7s ease backwards;animation-delay:var(--d,0s)}
 @media (prefers-color-scheme:light){.work .ph{background:repeating-linear-gradient(135deg,#efece4 0 12px,#e7e3d9 12px 24px)}.card:hover{box-shadow:0 10px 24px rgba(0,0,0,.1)}}
@@ -205,8 +205,8 @@ footer .copy{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
 <div class="cols">
 <div><h4>Засновники</h4><ul><li>Александрович Тарас</li><li>Підліпський Віталій</li><li>Кравець Олександр</li></ul></div>
 <div><h4>Ми в соцмережах</h4><div class="socs"><a class="soc" href="https://t.me/VATROBUD" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M21.5 3.2 2.5 11.1l5.6 2 2.2 6.3 3.1-3.3 4.4 3.3L21.5 3.2ZM8.1 13.1 18 6.4l-7.4 7.8-.3 4-2.2-5.1Z"/></svg>Telegram</a><a class="soc" href="https://www.instagram.com/vatro.ua/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a></div></div>
-</div>
 <div class="copy">© 2026 VATRO. Бригади · Об’єкти · Робота</div>
+</div>
 </div></footer>
 <script>
 (function(){
@@ -244,7 +244,7 @@ var btn=f.querySelector('button[type=submit]'),okEl=document.getElementById('ok'
 btn.disabled=true;okEl.className='ok';okEl.textContent='Надсилаємо…';
 fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
 access_key:'0e31ad63-e02b-48ac-8cfa-7d4939dcf04f',subject:'Заявка з сайту VATRO',from_name:'Сайт VATRO',
-name:f.elements['n'].value.trim(),phone:fmt(d),message:f.querySelector('textarea').value.trim()||'(без опису)',consent:f.elements['consent'].checked?'+':'-'})})
+name:f.elements['n'].value.trim(),phone:fmt(d),message:f.querySelector('textarea').value.trim()||'(без опису)'})})
 .then(function(r){return r.json()})
 .then(function(j){if(!j.success)throw new Error('fail');okEl.textContent='Дякуємо! Ми зв’яжемося з вами найближчим часом.';f.reset();show('')})
 .catch(function(){okEl.className='ok fail';okEl.innerHTML='Не вдалося надіслати. Напишіть нам у <a class="cl" href="https://t.me/VATROBUD" target="_blank" rel="noopener">Telegram</a> або зателефонуйте.'})
