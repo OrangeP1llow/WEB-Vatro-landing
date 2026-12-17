@@ -10,10 +10,18 @@
 <meta property="og:title" content="VATRO — бригади для вашого об’єкта">
 <meta property="og:description" content="Монтаж, демонтаж, виробництво та вантажні роботи. Збираємо бригаду під ваше завдання.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://vatro.com.ua/">
+<meta property="og:site_name" content="VATRO">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:image" content="https://vatro.com.ua/logo.jpg">
+<meta name="twitter:card" content="summary">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://vatro.com.ua/">
-<link rel="icon" type="image/jpeg" href="logo.jpg">
-<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"VATRO","url":"https://vatro.com.ua/","logo":"https://vatro.com.ua/logo.jpg","description":"Бригади для електромонтажних, демонтажних, вантажних та монтажних робіт у Львові.","email":"vatrogroup@gmail.com","telephone":"+380752146320","areaServed":"Львів","sameAs":["https://t.me/VATROBUD","https://www.instagram.com/vatro.ua/"]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
@@ -112,6 +120,9 @@ ol{counter-reset:s}ol li b{display:block;color:var(--text);font-size:15px}
 form{display:grid;gap:12px}
 input,textarea{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:8px;font:inherit}
 textarea{min-height:100px;resize:vertical}
+.hours{font-size:13px;line-height:1.45;color:var(--muted);padding-left:16px;position:relative}
+.hours::before{content:"";position:absolute;left:0;top:.45em;width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.hours.on::before{background:var(--ok)}.hours.off::before{background:var(--accent)}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--muted);cursor:pointer}
 .consent input{width:18px;height:18px;flex:none;margin:1px 0 0;padding:0;accent-color:var(--accent);cursor:pointer}
 .err{color:#e5534b;font-size:13px;margin-top:-4px}.err:empty{display:none}
@@ -198,15 +209,22 @@ footer .copy{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
 
 <section id="contact"><div class="wrap contact">
 <div><h2>Розкажіть про об’єкт</h2><p class="lead">Залиште контакти та коротко опишіть завдання — менеджер зв’яжеться, уточнить деталі й назве орієнтовну вартість.</p>
-<p style="color:var(--muted)">Телефон: <a class="cl" href="tel:+380752146320">+380 75 214 63 20</a><br>Email: <a class="cl" href="mailto:vatrogroup@gmail.com">vatrogroup@gmail.com</a><br>Львів</p></div>
-<form id="f"><input name="n" placeholder="Ім’я" required aria-label="Ім’я"><input name="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="Телефон" required aria-label="Телефон" aria-describedby="perr"><div class="err" id="perr" role="alert"></div><textarea placeholder="Що потрібно зробити, де і коли?" aria-label="Опис завдання"></textarea><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"><label class="consent"><input type="checkbox" name="consent" required><span>Я погоджуюсь на обробку персональних даних (ім’я, телефон) для зв’язку зі мною щодо цієї заявки.</span></label><button class="btn" type="submit">Надіслати заявку</button><div class="ok" id="ok" role="status"></div></form>
+<p style="color:var(--muted)">
+  Телефон: <a class="cl" href="tel:+380752146320">+380 75 214 63 20</a><br>
+  Email: <a class="cl" href="mailto:vatrogroup@gmail.com">vatrogroup@gmail.com</a><br>
+  <span style="color:var(--text); font-weight:600">Години роботи:</span><br>
+  Пн–Пт: <span style="color:var(--text)">9:00–18:00</span><br>
+  Сб–Нд: <span style="color:var(--text)">вихідні</span><br>
+  <span style="color:var(--text)">Львів</span>
+</p></div>
+<form id="f"><input name="n" placeholder="Ім’я" required aria-label="Ім’я"><input name="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="Телефон" required aria-label="Телефон" aria-describedby="perr"><div class="err" id="perr" role="alert"></div><textarea placeholder="Що потрібно зробити, де і коли?" aria-label="Опис завдання"></textarea><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"><div class="hours" id="hrs" aria-live="polite"></div><label class="consent"><input type="checkbox" name="consent" required><span>Я погоджуюсь на обробку персональних даних (ім’я, телефон) для зв’язку зі мною щодо цієї заявки.</span></label><button class="btn" type="submit">Надіслати заявку</button><div class="ok" id="ok" role="status"></div></form>
 </div></section>
 </main>
 
 <footer><div class="wrap">
 <div class="cols">
 <div><h4>Засновники</h4><ul><li>Александрович Тарас</li><li>Підліпський Віталій</li><li>Кравець Олександр</li></ul></div>
-<div><h4>Ми в соцмережах</h4><div class="socs"><a class="soc" href="https://t.me/VATROBUD" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M21.5 3.2 2.5 11.1l5.6 2 2.2 6.3 3.1-3.3 4.4 3.3L21.5 3.2ZM8.1 13.1 18 6.4l-7.4 7.8-.3 4-2.2-5.1Z"/></svg>Telegram</a><a class="soc" href="https://www.instagram.com/vatro.ua/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a></div></div>
+<div><h4>Ми в соцмережах</h4><div class="socs"><a class="soc" href="https://t.me/VATROBUD" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M21.5 3.2 2.5 11.1l5.6 2 2.2 6.3 3.1-3.3 4.4 3.3L21.5 3.2ZM8.1 13.1 18 6.4l-7.4 7.8-.3 4-2.2-5.1Z"/></svg>Telegram</a><a class="soc" href="https://www.instagram.com/vatro.ua/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a><a class="soc" href="https://www.tiktok.com/@vatrobud" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.3a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.5a5.7 5.7 0 1 0 4.9 5.6V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6Z"/></svg>TikTok</a></div></div>
 <div class="copy">© 2026 VATRO. Бригади · Об’єкти · Робота</div>
 </div>
 </div></footer>
@@ -214,6 +232,15 @@ footer .copy{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
 (function(){
 var f=document.getElementById('f'),ph=f.elements['p'],er=document.getElementById('perr');
 var CODES='39 50 63 66 67 68 73 75 77 91 92 93 94 95 96 97 98 99'.split(' ');
+var HOURS_TXT='Пн–Пт 9:00–18:00';
+var SCHED={Mon:[9,18],Tue:[9,18],Wed:[9,18],Thu:[9,18],Fri:[9,18],Sat:null,Sun:null};
+function kyiv(){var o={timeZone:'Europe/Kyiv',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'},p;
+try{p=new Intl.DateTimeFormat('en-GB',o).formatToParts(new Date())}catch(e){try{o.timeZone='Europe/Kiev';p=new Intl.DateTimeFormat('en-GB',o).formatToParts(new Date())}catch(e2){return null}}
+var r={};p.forEach(function(x){r[x.type]=x.value});return{d:r.weekday,m:(+r.hour)*60+(+r.minute)}}
+function isOpen(){var t=kyiv();if(!t)return true;var h=SCHED[t.d];return !!h&&t.m>=h[0]*60&&t.m<h[1]*60}
+var hrs=document.getElementById('hrs');
+function paint(){var o=isOpen();hrs.className='hours '+(o?'on':'off');hrs.textContent=o?'Зараз ми на зв’язку: передзвонимо найближчим часом.':'Зараз неробочий час ('+HOURS_TXT+'): менеджер зв’яжеться з вами пізніше, у робочий час.'}
+paint();setInterval(paint,60000);
 function nat(v){var d=v.replace(/\D/g,'');if(d.indexOf('380')===0)d=d.slice(3);else if(d.charAt(0)==='0')d=d.slice(1);else if(d.indexOf('80')===0)d=d.slice(2);return d.slice(0,9)}
 function fmt(d){var o='+380';if(d.length)o+=' '+d.slice(0,2);if(d.length>2)o+=' '+d.slice(2,5);if(d.length>5)o+=' '+d.slice(5,7);if(d.length>7)o+=' '+d.slice(7);return o}
 function check(d){if(d.length<9)return 'Введіть номер повністю: +380 XX XXX XX XX';var c=d.slice(0,2);if(CODES.indexOf(c)<0&&!/^[3-6]\d$/.test(c))return 'Перевірте код оператора або міста';if(/^(\d)\1+$/.test(d))return 'Перевірте номер: схоже, він неправильний';return ''}
@@ -248,8 +275,8 @@ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':
 access_key:'0e31ad63-e02b-48ac-8cfa-7d4939dcf04f',subject:'Заявка з сайту VATRO',from_name:'Сайт VATRO',
 name:f.elements['n'].value.trim(),phone:fmt(d),message:f.querySelector('textarea').value.trim()||'(без опису)'})})
 .then(function(r){return r.json()})
-.then(function(j){if(!j.success)throw new Error('fail');okEl.textContent='Дякуємо! Ми зв’яжемося з вами найближчим часом.';f.reset();show('')})
-.catch(function(){okEl.className='ok fail';okEl.innerHTML='Не вдалося надіслати. Напишіть нам у <a class="cl" href="https://t.me/VATROBUD" target="_blank" rel="noopener">Telegram</a> або зателефонуйте.'})
+.then(function(j){if(!j.success)throw new Error('fail');okEl.textContent=isOpen()?'Дякуємо! Ми зв’яжемося з вами найближчим часом.':'Дякуємо! Зараз неробочий час, тож менеджер зв’яжеться з вами пізніше, у робочий час ('+HOURS_TXT+').';f.reset();show('')})
+.catch(function(){okEl.className='ok fail';okEl.innerHTML='Не вдалося надіслати. Напишіть нам у <a class="cl" href="https://t.me/Vatrogroup5" target="_blank" rel="noopener">Telegram</a> або зателефонуйте.'})
 .then(function(){btn.disabled=false})
 })
 })();
